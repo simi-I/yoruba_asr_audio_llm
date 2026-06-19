@@ -1,0 +1,36 @@
+model_id: "Qwen/Qwen2-Audio-7B-Instruct"
+dtype: bfloat16                                                                                                                 
+                                                                                                                              
+data:
+  train_json: data/splits/naija_train.json
+  eval_json:  data/splits/naija_dev.json
+  task_prompt: "Transcribe the audio"                                                                                          
+                                                                                                                                
+training:                                                                                                                     
+  output_dir: outputs/checkpoints/yoruba_asr_qwen2                                                                              
+  learning_rate: 2.0e-5                     
+  epochs: 1                                                                                                                     
+  batch_size: 8                                                                                                               
+  gradient_accumulation_steps: 1                                                                                                
+  weight_decay: 0.01                                                                                                            
+  lr_scheduler_type: cosine                                                                                                     
+  eval_steps: 10000                                                                                                             
+  save_steps: 10000                                                                                                             
+  bf16: true                            
+  gradient_checkpointing: true                                                                                                  
+                                                                                                                                
+lora:
+  r: 32                                                                                                                         
+  lora_alpha: 64                                                                                                              
+  lora_dropout: 0.05                    
+  use_rslora: true
+  bias: none                                                                                                                    
+  task_type: CAUSAL_LM
+  target_modules:                                                                                                               
+    - q_proj                                                                                                                  
+    - k_proj
+    - v_proj                                                                                                                    
+    - o_proj
+    - gate_proj                                                                                                                 
+    - up_proj                                                                                                                 
+    - down_proj
