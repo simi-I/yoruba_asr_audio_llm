@@ -16,10 +16,9 @@ Go to https://africanvoices.io/download and download the Yoruba split archives f
 ### Option 2 — Terminal
 
 You can use the following URLs to download each split directly. If they no longer work, visit https://africanvoices.io/download to get the updated URLs.                                                                                              
-- **Train:** `https://dsnvoiceaisa.blob.ng2.stack01.mdx-i.com/dsnvoiceaisa/exports2/yoruba/train/Batch_${i}.tar.zst`            
-- **Dev-Test:** `https://dsnvoiceaisa.blob.ng2.stack01.mdx-i.com/dsnvoiceaisa/exports2/yoruba/dev-test/Batch_${i}.tar.zst`
-- **Test:** `https://dsnvoiceaisa.blob.ng2.stack01.mdx-i.com/dsnvoiceaisa/exports2/yoruba/test/Batch_${i}.tar.zst` 
-
+- **Train:** `https://dsnvoiceaisa.blob.ng2.stack01.mdx-i.com/dsnvoiceaisa/exports2/yoruba/train/Batch_${i}.tar.zst`
+- **Dev:** `https://dsnvoiceaisa.blob.ng2.stack01.mdx-i.com/dsnvoiceaisa/exports2/yoruba/dev/Batch_${i}.tar.zst`          
+- **Dev_Test:** `https://dsnvoiceaisa.blob.ng2.stack01.mdx-i.com/dsnvoiceaisa/exports2/yoruba/dev_test/Batch_${i}.tar.zst`
 
 
 
@@ -39,7 +38,7 @@ for i in $(seq 1 N); do
 done
 ```
 
-**Dev-Test:**
+**Dev_Test:**
 ```bash
 mkdir -p archives/test && cd archives/test
 for i in $(seq 1 N); do
